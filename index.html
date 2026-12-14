@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cropping an Image to an Exact Pixel Region, Free and in Your Browser</title>
+<meta name="description" content="How to crop a photo or screenshot to exact pixel dimensions for profile pictures, product listings and social posts, using a free browser-based crop tool.">
+<link rel="canonical" href="https://pdfnox-official.github.io/crop-image-guide/">
+<style>
+:root{--ink:#16181d;--muted:#5c6270;--line:#e3e6ec;--accent:#1f5fd0;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:44px 20px 72px}
+h1{font-size:2rem;line-height:1.22;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:1.28rem;margin:38px 0 10px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:24px 0 6px}
+p{margin:0 0 15px}
+.lede{font-size:1.12rem;color:var(--muted);margin-bottom:26px}
+a{color:var(--accent)}
+ol,ul{margin:0 0 16px;padding-left:22px}
+li{margin:0 0 8px}
+.tool{display:block;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:26px 0;text-decoration:none;color:inherit}
+.tool strong{display:block;font-size:1.02rem;margin-bottom:3px;color:var(--accent)}
+.tool span{color:var(--muted);font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.96rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.88rem;text-transform:uppercase;letter-spacing:.03em}
+.note{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:var(--muted);margin:20px 0}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Cropping an Image to an Exact Pixel Region</h1>
+<p class="lede">Dragging a crop box until it looks about right is how most photos end up the wrong size. If a site asks for 1200 by 630, that is what it wants, and a rough crop gets stretched or letterboxed later. Here is how to set the exact numbers instead.</p>
+
+<p>A crop is two decisions, not one. The first is what to keep: which part of the frame carries the subject. The second is how many pixels the result should be. Most tools let you do both at once if you type the dimensions rather than drag them.</p>
+
+<a class="tool" href="https://www.pdfnox.com/tools/crop-image"><strong>Free crop image tool</strong><span>Open an image, set the crop box by pixels, download the result. Runs in the browser, no account needed.</span></a>
+
+<h2>Step by step</h2>
+<ol>
+<li>Open the <a href="https://www.pdfnox.com/tools/crop-image">crop image tool</a> and add your image. You can drop the file on the page or use the picker.</li>
+<li>Drag the crop box roughly over the part you want to keep. Get the framing right first, before you touch any numbers.</li>
+<li>Read the box size the tool shows. This is where the exact-pixel part happens: if the site you are preparing the image for wants 1200 by 630, adjust the box until it reads 1200 by 630. If the tool offers an aspect-ratio lock, set it first so the box keeps its shape while you resize it.</li>
+<li>Check the preview. A crop that cuts a chin or a product edge is easier to catch now than after you download.</li>
+<li>Download. The file keeps the crop you set, and the tool tells you the output size before you save.</li>
+</ol>
+
+<h2>Why exact pixels matter</h2>
+<p>Sites that publish your image usually resize it themselves, and they do it by guessing. A 3:2 photo uploaded where a 1.91:1 slot exists gets cropped again by the platform, often through the middle of someone's face. A square photo dropped into a wide banner gets padded with white bars. Neither is a bug in the site; the site is doing what it can with the wrong shape.</p>
+<p>Giving the site the dimensions it asked for removes that guesswork. It also keeps file size down, because you are no longer shipping a 4000-pixel-wide original to fill a 600-pixel slot.</p>
+
+<h2>Common sizes worth knowing</h2>
+<table>
+<tr><th>Where it goes</th><th>Pixels</th><th>Ratio</th></tr>
+<tr><td>Square social post</td><td>1080 x 1080</td><td>1:1</td></tr>
+<tr><td>Link preview card</td><td>1200 x 630</td><td>1.91:1</td></tr>
+<tr><td>Vertical story</td><td>1080 x 1920</td><td>9:16</td></tr>
+<tr><td>Profile picture</td><td>600 x 600</td><td>1:1</td></tr>
+<tr><td>Marketplace listing</td><td>1000 x 1000</td><td>1:1</td></tr>
+<tr><td>Blog header</td><td>1600 x 900</td><td>16:9</td></tr>
+</table>
+
+<h2>Four mistakes that undo a good crop</h2>
+<h3>1. Cropping a screenshot of the original</h3>
+<p>If you screenshot an image and then crop the screenshot, you are cropping a copy at screen resolution, with whatever scaling the screen applied. Crop the original file instead, even if it means downloading it again.</p>
+<h3>2. Cropping, then enlarging</h3>
+<p>A 600-pixel crop stretched to 1200 pixels is soft, no matter how good the resampling. Pick a crop region that already has enough pixels. Zooming in on a small subject to make a clean square is fine; scaling the result up afterwards is not.</p>
+<h3>3. Re-saving a JPEG over and over</h3>
+<p>Every JPEG save recompresses the image. Crop once from the original, save once, and keep that file as the master for the size you need.</p>
+<h3>4. Forgetting the safe area</h3>
+<p>Profile pictures are usually shown as circles, and some feeds overlay text on the lower third of an image. Leave a little breathing room at the edges so nothing important sits where the platform will cover it.</p>
+
+<h2>When to crop and when to resize</h2>
+<p>Cropping removes pixels from the edges; it does not change the scale of what is inside the frame. Resizing changes how many pixels the whole image has. If a photo is the right shape but too large, resize it. If it is the wrong shape, crop it first and resize the crop only if it is still over the limit. Doing it in that order avoids a soft, over-stretched result.</p>
+
+<p class="note">If you also need to change the file format, the same site has separate tools for that, including a <a href="https://pdfnox.substack.com/p/convert-jpg-to-png-free-what-changes">JPG to PNG converter</a>. Changing the format and cropping in the same step is usually a mistake: crop first, then convert, so you are not compressing twice.</p>
+
+<h2>Questions that come up</h2>
+<h3>Does cropping reduce quality?</h3>
+<p>Cropping itself just removes pixels, so the part you keep is unchanged. Quality drops when the result is saved with heavy compression, or when it is later enlarged to fill a bigger slot.</p>
+<h3>Can I crop to a shape that is not a rectangle?</h3>
+<p>A normal crop is rectangular. Circles and rounded shapes are applied by the site that displays the image, or by adding transparency around the subject, which is a different job from cropping.</p>
+<h3>Does it work on a phone?</h3>
+<p>Yes. The tool runs in a mobile browser, and the crop box can be dragged with a finger, though typing exact numbers is easier on a desktop.</p>
+
+<footer>
+<p>Guide published as a static page. The tool it links to is the free <a href="https://www.pdfnox.com/tools/crop-image">crop image tool at PDFNox</a>.</p>
+</footer>
+</div>
+</body>
+</html>
