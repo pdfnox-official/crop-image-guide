@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cropping an Image to an Exact Pixel Region, Free and in Your Browser</title>
-<meta name="description" content="How to crop a photo or screenshot to exact pixel dimensions for profile pictures, product listings and social posts, using a free browser-based crop tool.">
+<title>Cropping an Image to an Exact Pixel Region, Free</title>
+<meta name="description" content="How to crop a photo or screenshot to exact pixel dimensions for profile pictures, product listings and social posts, using a free crop tool with typed pixel values.">
 <link rel="canonical" href="https://pdfnox-official.github.io/crop-image-guide/">
 <style>
 :root{--ink:#16181d;--muted:#5c6270;--line:#e3e6ec;--accent:#1f5fd0;--bg:#fff}
@@ -32,20 +32,22 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 <body>
 <div class="wrap">
 <h1>Cropping an Image to an Exact Pixel Region</h1>
-<p class="lede">Dragging a crop box until it looks about right is how most photos end up the wrong size. If a site asks for 1200 by 630, that is what it wants, and a rough crop gets stretched or letterboxed later. Here is how to set the exact numbers instead.</p>
+<p class="lede">Eyeballing a crop is how most photos end up the wrong size. If a site asks for 1200 by 630, that is what it wants, and a rough crop gets stretched or letterboxed later. Here is how to set the exact numbers instead.</p>
 
-<p>A crop is two decisions, not one. The first is what to keep: which part of the frame carries the subject. The second is how many pixels the result should be. Most tools let you do both at once if you type the dimensions rather than drag them.</p>
+<p>A crop is two decisions, not one. The first is what to keep: which part of the frame carries the subject. The second is how many pixels the result should be. The free tool below takes those as typed values, so there is no box to drag and nothing to guess.</p>
 
-<a class="tool" href="https://www.pdfnox.com/tools/crop-image"><strong>Free crop image tool</strong><span>Open an image, set the crop box by pixels, download the result. Runs in the browser, no account needed.</span></a>
+<a class="tool" href="https://www.pdfnox.com/tools/crop-image"><strong>Free crop image tool</strong><span>Upload a JPG, PNG or WebP image, type the left, top, width and height in pixels, and download the crop. No account needed.</span></a>
 
 <h2>Step by step</h2>
 <ol>
-<li>Open the <a href="https://www.pdfnox.com/tools/crop-image">crop image tool</a> and add your image. You can drop the file on the page or use the picker.</li>
-<li>Drag the crop box roughly over the part you want to keep. Get the framing right first, before you touch any numbers.</li>
-<li>Read the box size the tool shows. This is where the exact-pixel part happens: if the site you are preparing the image for wants 1200 by 630, adjust the box until it reads 1200 by 630. If the tool offers an aspect-ratio lock, set it first so the box keeps its shape while you resize it.</li>
-<li>Check the preview. A crop that cuts a chin or a product edge is easier to catch now than after you download.</li>
-<li>Download. The file keeps the crop you set, and the tool tells you the output size before you save.</li>
+<li>Open the <a href="https://www.pdfnox.com/tools/crop-image">crop image tool</a> and add your image. You can drop the file on the page or click to browse; it accepts JPG, PNG and WebP.</li>
+<li>Once the file is in, the page shows the file name, its size, and the image dimensions, for example 1600 by 1000 px. It also fills the four fields with the full image: left 0, top 0, and the full width and height.</li>
+<li>Set the four numbers. Left and Top are where the crop starts, counted in pixels from the top-left corner of the original. Width and Height are how big the kept area is. For a 1200 by 630 output, type 1200 into Width and 630 into Height, then adjust Left and Top until the framing is right.</li>
+<li>Check the arithmetic before you run it. Left plus Width cannot be more than the image width, and Top plus Height cannot be more than the image height. If the numbers run past the edge, the crop is either clipped or rejected.</li>
+<li>Click Crop. The result appears as a new file with the same name and a _cropped suffix, with a Download button next to it. Start over clears it and takes you back to the upload box.</li>
 </ol>
+
+<p class="note">How the file is handled: the image is uploaded and cropped on PDFNox's servers, not inside your browser tab. The site states that files are deleted automatically after one hour. If that timing matters for a confidential image, crop it locally instead.</p>
 
 <h2>Why exact pixels matter</h2>
 <p>Sites that publish your image usually resize it themselves, and they do it by guessing. A 3:2 photo uploaded where a 1.91:1 slot exists gets cropped again by the platform, often through the middle of someone's face. A square photo dropped into a wide banner gets padded with white bars. Neither is a bug in the site; the site is doing what it can with the wrong shape.</p>
@@ -62,11 +64,15 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 <tr><td>Blog header</td><td>1600 x 900</td><td>16:9</td></tr>
 </table>
 
+<h2>Working out left and top from a photo</h2>
+<p>The two position fields are the part people get wrong. If the subject sits roughly a third of the way across a 1600-pixel-wide image, that is about 530 pixels from the left. For a centred crop, subtract the crop width from the image width and halve what is left: 1600 minus 1200 is 400, so left is 200. The same sum with the heights gives you top.</p>
+<p>There is no ratio lock in this tool, so the numbers are yours to choose. If you need a strict ratio, decide the width first, then divide by the ratio to get the height: a 16:9 crop that is 1600 wide wants 900 high.</p>
+
 <h2>Four mistakes that undo a good crop</h2>
 <h3>1. Cropping a screenshot of the original</h3>
 <p>If you screenshot an image and then crop the screenshot, you are cropping a copy at screen resolution, with whatever scaling the screen applied. Crop the original file instead, even if it means downloading it again.</p>
 <h3>2. Cropping, then enlarging</h3>
-<p>A 600-pixel crop stretched to 1200 pixels is soft, no matter how good the resampling. Pick a crop region that already has enough pixels. Zooming in on a small subject to make a clean square is fine; scaling the result up afterwards is not.</p>
+<p>A 600-pixel crop stretched to 1200 pixels is soft, no matter how good the resampling. Pick a crop area that already has enough pixels. Cropping in close on a small subject to make a clean square is fine; scaling the result up afterwards is not.</p>
 <h3>3. Re-saving a JPEG over and over</h3>
 <p>Every JPEG save recompresses the image. Crop once from the original, save once, and keep that file as the master for the size you need.</p>
 <h3>4. Forgetting the safe area</h3>
@@ -83,7 +89,9 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 <h3>Can I crop to a shape that is not a rectangle?</h3>
 <p>A normal crop is rectangular. Circles and rounded shapes are applied by the site that displays the image, or by adding transparency around the subject, which is a different job from cropping.</p>
 <h3>Does it work on a phone?</h3>
-<p>Yes. The tool runs in a mobile browser, and the crop box can be dragged with a finger, though typing exact numbers is easier on a desktop.</p>
+<p>Yes, it works in a mobile browser. The four fields accept typed numbers there too, and on a small screen that is easier than trying to hit a small control with a finger.</p>
+<h3>What if the crop comes out blank?</h3>
+<p>That usually means left and top point past the subject, or width and height are larger than the image. Compare your four numbers against the image size the page shows after upload.</p>
 
 <footer>
 <p>Guide published as a static page. The tool it links to is the free <a href="https://www.pdfnox.com/tools/crop-image">crop image tool at PDFNox</a>.</p>
